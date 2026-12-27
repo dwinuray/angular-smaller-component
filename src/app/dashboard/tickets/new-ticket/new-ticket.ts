@@ -13,8 +13,12 @@ export class NewTicket implements OnInit, AfterViewInit {
   // @ViewChild("form") form?: ElementRef<HTMLFormElement>;
 
   private form = viewChild.required<ElementRef<HTMLFormElement>>("form");
-  @Output() add = new EventEmitter<{title: string; text: string}>();
+  // @Output() add = new EventEmitter<{title: string; text: string}>();
 
+  // with non signal props 
+  enteredTitle = '';
+  enteredText = '';
+  add = output<{ title: string; text: string }>();
 
   ngOnInit(): void {
     // console.log("ON INIT"); 
@@ -25,10 +29,13 @@ export class NewTicket implements OnInit, AfterViewInit {
     // console.log(this.form()?.nativeElement);
   }
 
-  onSubmit(titleElement: string, textElement: string) {
-    console.log(titleElement, textElement);
+  onSubmit() {
+    // this.add.emit({title: titleElement, text: textElement});
 
-    this.add.emit({title: titleElement, text: textElement});
-    this.form().nativeElement.reset();
+    // non signal props 
+    this.add.emit({title: this.enteredTitle, text: this.enteredText});
+    this.enteredTitle = "";
+    this.enteredText = "";
+    // this.form().nativeElement.reset();
   }
 }

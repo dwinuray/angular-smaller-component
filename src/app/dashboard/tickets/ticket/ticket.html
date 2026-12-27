@@ -2,12 +2,12 @@
   <h3>
     <div
       [class]="{
-        'ticket-open': true,
-        'ticket-closed': false
+        'ticket-open': ticket().status === 'open',
+        'ticket-closed': ticket().status === 'closed'
       }"
     ></div>
     <button (click)="onToggleDetails()">
-      <span class="text">{{ data().title }}</span>
+      <span class="text">{{ ticket().title }}</span>
       <span>
         @if (detailsVisible()) {
         <svg
@@ -44,9 +44,9 @@
   </h3>
 
   @if (detailsVisible()) {
-  <p>{{data().request}}</p>
+  <p>{{ticket().request}}</p>
 
-  @if (data().status === "open") {
-  <p><button>Mark as completed</button></p>
+  @if (ticket().status === "open") {
+  <p><button (click)="onMarkAsCompleted()">Mark as completed</button></p>
   } }
 </article>
