@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject, DestroyRef, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, DestroyRef, signal, effect } from '@angular/core';
 
 @Component({
   selector: 'app-server-status',
@@ -11,7 +11,9 @@ export class ServerStatus implements OnInit{
   private destroyRef = inject(DestroyRef);
 
   constructor() {
-    
+    effect(() => {
+      console.log("constructor", this.currentStatus());
+    });
   }
 
   ngOnInit() {

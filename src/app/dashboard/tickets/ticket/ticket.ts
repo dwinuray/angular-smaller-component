@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
+import { TicketModel } from '../tickets.model';
 
 @Component({
   selector: 'app-ticket',
@@ -6,4 +7,14 @@ import { Component } from '@angular/core';
   templateUrl: './ticket.html',
   styleUrl: './ticket.css',
 })
-export class Ticket {}
+export class Ticket {
+  data = input.required<TicketModel>();
+  detailsVisible = signal(false);
+
+  onToggleDetails() {
+    // this.detailsVisible.set(!this.detailsVisible());
+    this.detailsVisible.update((wasVisible) => !wasVisible);
+
+    console.log("oke", !this.detailsVisible());
+  }
+}
